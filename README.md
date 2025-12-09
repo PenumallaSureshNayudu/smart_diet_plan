@@ -12,30 +12,30 @@ https://penumallasureshnayudu.github.io/smart_diet_plan/
 
 Features
 
-Estimate daily calorie needs based on age, gender, height, weight, activity level, and fitness goal
+1.Estimate daily calorie needs based on age, gender, height, weight, activity level, and fitness goal
 
-Calculates macronutrients (protein, carbohydrates, fats)
+2.Calculates macronutrients (protein, carbohydrates, fats)
 
-Provides an example one-day meal outline
+3.Provides an example one-day meal outline
 
-Fully client-side and works without backend storage
+4.Fully client-side and works without backend storage
 
-No account or registration required
+5.No account or registration required
 
-Responsive layout for desktop and mobile users
+6.Responsive layout for desktop and mobile users
 
 How to Use
 
-Open the website
+1.Open the website
 
-Enter your details including age, weight, height, etc.
+2.Enter your details including age, weight, height, etc.
 
-Select your fitness goal (weight loss, maintenance, or muscle gain)
+3.Select your fitness goal (weight loss, maintenance, or muscle gain)
 
-Click “Generate Plan”
+4.Click “Generate Plan”
 
-The application will display:
+5.The application will display:
 
-Estimated calorie intake
+6.Estimated calorie intake
 
-Suggested macro distribution
+7.Suggested macro distribution
