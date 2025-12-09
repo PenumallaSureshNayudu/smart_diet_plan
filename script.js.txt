@@ -1,0 +1,165 @@
+function calculateBMR({ gender, weight, height, age }) {
+  // Mifflin-St Jeor Equation
+  if (gender === "male") {
+    return 10 * weight + 6.25 * height - 5 * age + 5;
+  } else {
+    return 10 * weight + 6.25 * height - 5 * age - 161;
+  }
+}
+
+function adjustForGoal(calories, goal) {
+  if (goal === "lose") {
+    return calories - 400; // moderate deficit
+  }
+  if (goal === "gain") {
+    return calories + 300; // moderate surplus
+  }
+  return calories; // maintain
+}
+
+function splitMacros(totalCalories, weight, goal) {
+  // Simple macro approach:
+  // Protein: 1.6–2.0 g per kg (here choose based on goal)
+  let proteinPerKg = 1.6;
+  if (goal === "gain") proteinPerKg = 2.0;
+  if (goal === "lose") proteinPerKg = 1.8;
+
+  const proteinGrams = Math.round(proteinPerKg * weight);
+  const proteinCalories = proteinGrams * 4;
+
+  // Fats: about 25% of calories
+  const fatCalories = totalCalories * 0.25;
+  const fatGrams = Math.round(fatCalories / 9);
+
+  // Carbs: remaining calories
+  const remainingCalories =
+    totalCalories - proteinCalories - fatCalories;
+  const carbGrams = Math.round(remainingCalories / 4);
+
+  return {
+    proteinGrams,
+    fatGrams,
+    carbGrams,
+  };
+}
+
+function createMealOutline(totalCalories, goal) {
+  // Very simple template
+  const breakfast = "Oats with milk, fruit, and a handful of nuts";
+  let lunch = "Rice or roti with dal, mixed vegetables, and curd";
+  let dinner = "Grilled or sautéed protein with salad and light carbs";
+  let snack = "Fruit, buttermilk, or a small handful of nuts";
+
+  if (goal === "lose") {
+    lunch =
+      "Reduced portion of rice or roti, more vegetables, lean dal, and salad";
+    dinner =
+      "Light protein source with salad, minimal oil, no heavy dessert";
+    snack =
+      "Low-calorie options: cucumber, sprouts, or a single fruit serving";
+  } else if (goal === "gain") {
+    lunch =
+      "Full portion of rice or roti, dal, vegetables, and a side of paneer or other protein";
+    dinner =
+      "Balanced plate with carbs, protein, healthy fats, and optional curd";
+    snack =
+      "Calorie-dense options: peanut butter sandwich, yogurt with fruit, or nuts";
+  }
+
+  return { breakfast, lunch, dinner, snack };
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("diet-form");
+  const resultContainer = document.getElementById("result");
+  const placeholder = document.getElementById("result-placeholder");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const age = Number(document.getElementById("age").value);
+    const gender = document.getElementById("gender").value;
+    const height = Number(document.getElementById("height").value);
+    const weight = Number(document.getElementById("weight").value);
+    const activity = Number(document.getElementById("activity").value);
+    const goal = document.getElementById("goal").value;
+
+    if (
+      !age ||
+      !gender ||
+      !height ||
+      !weight ||
+      !activity ||
+      !goal
+    ) {
+      alert("Please fill in all fields before generating a plan.");
+      return;
+    }
+
+    const bmr = calculateBMR({ gender, weight, height, age });
+    const tdee = bmr * activity;
+    const goalCalories = Math.round(adjustForGoal(tdee, goal));
+
+    const macros = splitMacros(goalCalories, weight, goal);
+    const meals = createMealOutline(goalCalories, goal);
+
+    // Render result
+    placeholder.classList.add("hidden");
+    resultContainer.classList.remove("hidden");
+
+    resultContainer.innerHTML = `
+      <div class="result-section">
+        <div class="result-title">Daily calorie estimate</div>
+        <p>
+          Based on your details, your estimated daily energy need for your selected goal is approximately
+          <strong>${goalCalories.toLocaleString()} calories</strong>.
+        </p>
+        <div class="result-grid">
+          <div class="result-chip">
+            <strong>BMR:</strong> ${Math.round(bmr)} kcal
+          </div>
+          <div class="result-chip">
+            <strong>TDEE:</strong> ${Math.round(tdee)} kcal
+          </div>
+          <div class="result-chip">
+            <strong>Goal:</strong> ${
+              goal === "lose"
+                ? "Weight loss"
+                : goal === "gain"
+                ? "Muscle gain"
+                : "Maintenance"
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-title">Suggested macros</div>
+        <p>
+          One possible macro distribution to support your goal might look like:
+        </p>
+        <div class="result-grid">
+          <div class="result-chip">
+            Protein: <strong>${macros.proteinGrams} g</strong>
+          </div>
+          <div class="result-chip">
+            Carbohydrates: <strong>${macros.carbGrams} g</strong>
+          </div>
+          <div class="result-chip">
+            Fats: <strong>${macros.fatGrams} g</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-title">Example one-day meal outline</div>
+        <ul class="meal-list">
+          <li><strong>Breakfast:</strong> ${meals.breakfast}</li>
+          <li><strong>Lunch:</strong> ${meals.lunch}</li>
+          <li><strong>Snack:</strong> ${meals.snack}</li>
+          <li><strong>Dinner:</strong> ${meals.dinner}</li>
+        </ul>
+      </div>
+    `;
+  });
+});

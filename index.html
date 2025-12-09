@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Diet Plan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Smart Diet Plan - Simple diet planning based on your body stats and fitness goals."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-icon">SD</span>
+          <span class="logo-text">Smart Diet Plan</span>
+        </div>
+        <nav class="nav">
+          <a href="#how-it-works">How it works</a>
+          <a href="#planner">Plan my diet</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Plan your diet in minutes, not months.</h1>
+            <p>
+              Smart Diet Plan helps you quickly estimate your daily calorie
+              needs and get a simple, structured meal outline based on your
+              goal: weight loss, maintenance, or muscle gain.
+            </p>
+            <a href="#planner" class="btn-primary">Start planning</a>
+            <p class="hero-note">
+              No sign-up required. Just enter your details and get a basic plan.
+            </p>
+          </div>
+          <div class="hero-card">
+            <h2>Quick snapshot</h2>
+            <ul>
+              <li>Personalized calorie estimate</li>
+              <li>Balanced macros suggestion</li>
+              <li>Example one-day meal outline</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <h2 class="section-title">How Smart Diet Plan works</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-number">1</span>
+              <h3>Enter your details</h3>
+              <p>
+                Provide basic information such as age, gender, height, weight,
+                activity level, and your primary goal.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-number">2</span>
+              <h3>We estimate your needs</h3>
+              <p>
+                The app uses a standard formula to estimate daily calories and
+                splits them into protein, carbs, and fats.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-number">3</span>
+              <h3>View a simple meal outline</h3>
+              <p>
+                Get a sample day plan that shows how you might distribute those
+                calories across meals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planner -->
+      <section id="planner" class="section planner-section">
+        <div class="container planner-grid">
+          <div class="planner-form-card">
+            <h2 class="section-title">Plan my diet</h2>
+            <p class="section-subtitle">
+              Fill in the form below to generate a basic diet suggestion.
+              Values are estimates only and not a medical prescription.
+            </p>
+
+            <form id="diet-form" class="diet-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="age">Age (years)</label>
+                  <input
+                    type="number"
+                    id="age"
+                    min="10"
+                    max="100"
+                    required
+                    placeholder="e.g. 22"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="gender">Gender</label>
+                  <select id="gender" required>
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="height">Height (cm)</label>
+                  <input
+                    type="number"
+                    id="height"
+                    min="120"
+                    max="230"
+                    required
+                    placeholder="e.g. 170"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="weight">Weight (kg)</label>
+                  <input
+                    type="number"
+                    id="weight"
+                    min="30"
+                    max="200"
+                    required
+                    placeholder="e.g. 65"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="activity">Activity level</label>
+                <select id="activity" required>
+                  <option value="">Select</option>
+                  <option value="1.2">Sedentary (little or no exercise)</option>
+                  <option value="1.375">Light (1–3 days/week)</option>
+                  <option value="1.55">Moderate (3–5 days/week)</option>
+                  <option value="1.725">Active (6–7 days/week)</option>
+                  <option value="1.9">Very active (intense exercise)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="goal">Goal</label>
+                <select id="goal" required>
+                  <option value="">Select</option>
+                  <option value="lose">Weight loss</option>
+                  <option value="maintain">Maintain weight</option>
+                  <option value="gain">Muscle gain</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primary full-width">
+                Generate plan
+              </button>
+
+              <p class="disclaimer">
+                This is a general educational tool and does not replace advice
+                from a doctor or registered dietitian.
+              </p>
+            </form>
+          </div>
+
+          <div class="planner-result-card">
+            <h2 class="section-title">Your suggested plan</h2>
+            <div id="result-placeholder" class="result-placeholder">
+              Fill in the form and click “Generate plan” to view your calories,
+              macronutrients, and a simple one-day meal outline.
+            </div>
+            <div id="result" class="result hidden">
+              <!-- Filled by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Footer text -->
+      <section id="about" class="section section-muted">
+        <div class="container">
+          <h2 class="section-title">About this project</h2>
+          <p class="about-text">
+            Smart Diet Plan is a simple demonstration project that shows how a
+            web interface can be used to approximate daily calorie and macro
+            needs based on standard equations. The objective is to make diet
+            planning feel less confusing by converting basic inputs into a clear
+            numerical target and an example layout of meals.
+          </p>
+          <p class="about-text">
+            The calculations and suggestions in this tool are intentionally
+            conservative and simplified. Actual nutritional needs vary from
+            person to person depending on health conditions, medication, and
+            professional guidance. Users should treat the output as a starting
+            point for reflection rather than a final prescription.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Smart Diet Plan</span>
+        <span class="footer-note">
+          For educational and demonstration purposes only.
+        </span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
